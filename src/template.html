@@ -2215,7 +2215,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <sc-for list="{{ alertsOver }}" as="a" hint-placeholder-count="1">
           <div style="font-size:13px;color:#7a1a10">
             <span style="color:#7a1a10;font-weight:700">{{ a.contractNo }}</span>
-            <span> — สิ้นสุดสัญญา {{ a.endTxt }} · เกิน {{ a.over }} วัน · ผลงาน {{ a.actual }}% · ค่าปรับสะสม {{ a.fineTxt }} บาท</span>
+            <span> — สิ้นสุดสัญญา {{ a.endTxt }} · เกิน {{ a.over }} วัน · ผลงาน {{ a.actual }}% · ค่าปรับสะสม {{ a.fineTxt }} บาท (คิดเป็น {{ a.finePct }}%)</span>
           </div>
         </sc-for>
       </div>
@@ -10411,17 +10411,18 @@ class Component extends DCLogic {
         del:()=>this.delProject(p.id)
       });
       if(!isNaN(remain) && remain<0 && actual<99.999) alertsOver.push({contractNo:alertNo(p), actual:this.n(actual,3),
-        endTxt:this.thShort(endIso), over:String(-remain), fineTxt:this.n(fa||0,0)});
+        endTxt:this.thShort(endIso), over:String(-remain), fineTxt:this.n(fa||0,0),
+        finePct: this.num(p.contractValue)>0? this.n((fa||0)*100/this.num(p.contractValue),3) : '-'});
       /* ค่าปรับสะสมเกิน 10% ของค่างานตามสัญญา */
       { const cv=this.num(p.contractValue);
         if(fa>0 && cv>0 && fa>cv*0.10) alertsFine.push({contractNo:alertNo(p), fineTxt:this.n(fa,0), valueTxt:this.n(cv,0),
-          pct:this.n(fa*100/cv,2), over:isNaN(remain)? '-' : String(-remain)}); }
+          pct:this.n(fa*100/cv,3), over:isNaN(remain)? '-' : String(-remain)}); }
       /* อายุสัญญาผ่านไปแล้ว 1/2 แต่ผลงานไม่ถึง 25% · ผ่านไป 1/4 แต่ผลงานไม่ถึง 10%
          (สัญญาที่เข้าเกณฑ์ 1/2 แล้วแสดงเฉพาะกลุ่ม 1/2 ไม่แสดงซ้ำในกลุ่ม 1/4) */
       { const dur=this.num(this.durOf(p)), el=p.startDate? this.days(p.startDate,this.today())+1 : NaN;
         if(dur>0 && !isNaN(el) && el>0){
           const a={contractNo:alertNo(p), elapsed:String(Math.min(el,dur)), dur:String(dur),
-            elapsedPct:this.n(Math.min(el,dur)*100/dur,1), actual:this.n(actual,3)};
+            elapsedPct:this.n(Math.min(el,dur)*100/dur,3), actual:this.n(actual,3)};
           if(el>=dur/2 && actual<25) alertsHalf.push(a);
           else if(el>=dur/4 && actual<10) alertsQuarter.push(a); } }
       if(plan>=99.999 && actual<90) alerts90.push({contractNo:alertNo(p), plan:this.n(plan,3), actual:this.n(actual,3)});
