@@ -10420,14 +10420,14 @@ class Component extends DCLogic {
         del:()=>this.delProject(p.id)
       });
       if(!isNaN(remain) && remain<0 && actual<99.999) alertsOver.push({contractNo:alertNo(p), actual:this.n(actual,3),
-        endTxt:this.thShort(endIso), over:String(-remain), fineTxt:this.n(fa||0,0),
+        endTxt:this.thShort(endIso), over:String(-remain), fineTxt:this.n(fa||0,3),
         finePct: this.num(p.contractValue)>0? this.n((fa||0)*100/this.num(p.contractValue),3) : '-',
         /* จำนวนวันเกินสัญญาที่ค่าปรับสะสมครบ 10% ของค่างาน = ปัดขึ้น(10% ของค่างาน ÷ ค่าปรับต่อวัน) */
         fine10Days: (this.num(p.contractValue)>0 && this.num(p.finePerDay)>0)?
           String(Math.ceil(this.num(p.contractValue)*0.10/this.num(p.finePerDay)-1e-9)) : ''});
       /* ค่าปรับสะสมเกิน 10% ของค่างานตามสัญญา */
       { const cv=this.num(p.contractValue);
-        if(fa>0 && cv>0 && fa>cv*0.10) alertsFine.push({contractNo:alertNo(p), fineTxt:this.n(fa,0), valueTxt:this.n(cv,0),
+        if(fa>0 && cv>0 && fa>cv*0.10) alertsFine.push({contractNo:alertNo(p), fineTxt:this.n(fa,3), valueTxt:this.n(cv,0),
           pct:this.n(fa*100/cv,3), over:isNaN(remain)? '-' : String(-remain)}); }
       /* อายุสัญญาผ่านไปแล้ว 1/2 แต่ผลงานไม่ถึง 25% · ผ่านไป 1/4 แต่ผลงานไม่ถึง 10%
          (สัญญาที่เข้าเกณฑ์ 1/2 แล้วแสดงเฉพาะกลุ่ม 1/2 ไม่แสดงซ้ำในกลุ่ม 1/4) */
@@ -10935,7 +10935,7 @@ class Component extends DCLogic {
           {label:'สัญญาแล้วเสร็จ', value:String(doneN)+' สัญญา', sub:'ผลงานครบ 100%', accent:'var(--color-accent-2-700)'},
           {label:'เร็วกว่าแผน', value:String(aheadN)+' สัญญา', sub:'ผลงานสูงกว่าแผน (ยังไม่แล้วเสร็จ)', accent:'var(--c-ahead)'},
           {label:'ล่าช้ากว่าแผน', value:String(lateList.length)+' สัญญา', sub:'จากที่ยังไม่แล้วเสร็จ '+notDone+' สัญญา · ช้าเกิน '+amberT+'%', accent:'var(--c-late)'},
-          {label:'เกินอายุสัญญา', value:String(overdue)+' สัญญา', sub: fineSum? ('ค่าปรับสะสม '+this.n(fineSum,0)+' บาท'):'ยังไม่มีค่าปรับ', accent:'var(--c-late)'}
+          {label:'เกินอายุสัญญา', value:String(overdue)+' สัญญา', sub: fineSum? ('ค่าปรับสะสม '+this.n(fineSum,3)+' บาท'):'ยังไม่มีค่าปรับ', accent:'var(--c-late)'}
         ],
         watch:watchList,
         watchGroups,
