@@ -2215,7 +2215,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <sc-for list="{{ alertsOver }}" as="a" hint-placeholder-count="1">
           <div style="font-size:13px;color:#7a1a10">
             <span style="color:#7a1a10;font-weight:700">{{ a.contractNo }}</span>
-            <span> — สิ้นสุดสัญญา {{ a.endTxt }} · เกิน {{ a.over }} วัน · ผลงาน {{ a.actual }}% · ค่าปรับสะสม {{ a.fineTxt }} บาท (คิดเป็น {{ a.finePct }}%)</span>
+            <span> — สิ้นสุดสัญญา {{ a.endTxt }} · เกิน {{ a.over }} วัน<sc-if value="{{ a.fine10Days }}" hint-placeholder-val="{{ true }}"> ({{ a.fine10Days }} วัน)</sc-if> · ผลงาน {{ a.actual }}% · ค่าปรับสะสม {{ a.fineTxt }} บาท (คิดเป็น {{ a.finePct }}%)</span>
           </div>
         </sc-for>
       </div>
@@ -2939,8 +2939,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <sc-raw-tr style="background:var(--color-neutral-200)">
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:52px;font-size:11.5px">ลำดับ</sc-raw-th>
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;text-align:left;font-size:11.5px;min-width:200px">รายการ</sc-raw-th>
-              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:92px;font-size:11.5px">ตามสัญญา</sc-raw-th>
-              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:88px;font-size:11.5px">ถัวจ่าย</sc-raw-th>
+              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:92px;font-size:11.5px">ปริมาณงาน<br><span style="white-space:nowrap">(ตามสัญญา)</span></sc-raw-th>
+              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:88px;font-size:11.5px">ปริมาณ<br><span style="white-space:nowrap">(ตามถัวจ่าย)</span></sc-raw-th>
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:62px;font-size:11.5px">หน่วย</sc-raw-th>
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:88px;font-size:11.5px">หน่วยละ (บาท)</sc-raw-th>
               <sc-for list="{{ dvRounds }}" as="r" hint-placeholder-count="2">
@@ -3963,11 +3963,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <sc-raw-tr style="background:var(--color-neutral-200)">
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:64px;font-size:12px">ลำดับ</sc-raw-th>
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;text-align:left;font-size:12px">รายการ</sc-raw-th>
-              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:88px;font-size:12px">ปริมาณ</sc-raw-th>
-              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:88px;font-size:12px">ถัวจ่าย</sc-raw-th>
+              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:88px;font-size:12px">ปริมาณงาน<br><span style="white-space:nowrap">(ตามสัญญา)</span></sc-raw-th>
+              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:88px;font-size:12px">ปริมาณ<br><span style="white-space:nowrap">(ตามถัวจ่าย)</span></sc-raw-th>
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:96px;font-size:12px">หน่วย</sc-raw-th>
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:96px;font-size:12px">หน่วยละ</sc-raw-th>
-              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:120px;font-size:12px">เป็นเงิน (บาท)</sc-raw-th>
+              <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:120px;font-size:12px">เป็นเงิน (ตามสัญญา) (บาท)</sc-raw-th>
+              <sc-if value="{{ itemTotals.hasTua }}" hint-placeholder-val="{{ true }}">
+                <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:120px;font-size:12px">เป็นเงิน (ตามถัวจ่าย) (บาท)</sc-raw-th>
+              </sc-if>
               <sc-raw-th class="hd" style="border:1px solid var(--color-divider);padding:5px;width:74px;font-size:12px">% นน.</sc-raw-th>
               <sc-raw-th style="border:1px solid var(--color-divider);padding:5px;width:52px"> </sc-raw-th>
             </sc-raw-tr>
@@ -3998,6 +4001,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 </sc-raw-td>
                 <sc-raw-td style="border:1px solid var(--color-divider);padding:2px"><input sc-camel-input-mode="decimal" value="{{ d.price }}" sc-camel-on-change="{{ d.setPrice }}" sc-camel-on-focus="{{ d.focPrice }}" sc-camel-on-blur="{{ d.blurNum }}" style="width:100%;border:0;padding:5px;font-size:12.5px;text-align:right"></sc-raw-td>
                 <sc-raw-td class="val" style="border:1px solid var(--color-divider);padding:5px;text-align:right;font-variant-numeric:tabular-nums">{{ d.amount }}</sc-raw-td>
+                <sc-if value="{{ itemTotals.hasTua }}" hint-placeholder-val="{{ true }}">
+                  <sc-raw-td class="val" style="border:1px solid var(--color-divider);padding:5px;text-align:right;font-variant-numeric:tabular-nums">{{ d.tuaAmount }}</sc-raw-td>
+                </sc-if>
                 <sc-raw-td class="lbl" style="border:1px solid var(--color-divider);padding:5px;text-align:right;font-weight:400;font-variant-numeric:tabular-nums">{{ d.weight }}</sc-raw-td>
                 <sc-raw-td style="border:1px solid var(--color-divider);padding:2px;text-align:center;white-space:nowrap">
                   <button sc-camel-on-click="{{ d.insertAfter }}" style="white-space:nowrap;background:var(--color-neutral-200);color:var(--color-accent-700);border:1px solid var(--color-divider);border-radius:999px;padding:3px 7px;font-size:11.5px;cursor:pointer;margin-right:4px">แทรก</button>
@@ -4008,6 +4014,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <sc-raw-tr style="background:var(--color-neutral-200)">
               <sc-raw-td sc-camel-col-span="6" class="hd" style="border:1px solid var(--color-divider);padding:6px;text-align:right;font-size:12px">รวมทั้งสิ้น ({{ itemTotals.count }} รายการ)</sc-raw-td>
               <sc-raw-td class="hd" style="border:1px solid var(--color-divider);padding:6px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">{{ itemTotals.amount }}</sc-raw-td>
+              <sc-if value="{{ itemTotals.hasTua }}" hint-placeholder-val="{{ true }}">
+                <sc-raw-td class="hd" style="border:1px solid var(--color-divider);padding:6px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">{{ itemTotals.tuaAmount }}</sc-raw-td>
+              </sc-if>
               <sc-raw-td class="hd" style="border:1px solid var(--color-divider);padding:6px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">{{ itemTotals.weight }}</sc-raw-td>
               <sc-raw-td style="border:1px solid var(--color-divider)"> </sc-raw-td>
             </sc-raw-tr>
@@ -10412,7 +10421,10 @@ class Component extends DCLogic {
       });
       if(!isNaN(remain) && remain<0 && actual<99.999) alertsOver.push({contractNo:alertNo(p), actual:this.n(actual,3),
         endTxt:this.thShort(endIso), over:String(-remain), fineTxt:this.n(fa||0,0),
-        finePct: this.num(p.contractValue)>0? this.n((fa||0)*100/this.num(p.contractValue),3) : '-'});
+        finePct: this.num(p.contractValue)>0? this.n((fa||0)*100/this.num(p.contractValue),3) : '-',
+        /* จำนวนวันเกินสัญญาที่ค่าปรับสะสมครบ 10% ของค่างาน = ปัดขึ้น(10% ของค่างาน ÷ ค่าปรับต่อวัน) */
+        fine10Days: (this.num(p.contractValue)>0 && this.num(p.finePerDay)>0)?
+          String(Math.ceil(this.num(p.contractValue)*0.10/this.num(p.finePerDay)-1e-9)) : ''});
       /* ค่าปรับสะสมเกิน 10% ของค่างานตามสัญญา */
       { const cv=this.num(p.contractValue);
         if(fa>0 && cv>0 && fa>cv*0.10) alertsFine.push({contractNo:alertNo(p), fineTxt:this.n(fa,0), valueTxt:this.n(cv,0),
@@ -11123,6 +11135,7 @@ class Component extends DCLogic {
           focPrice:()=>this.setState({itemFocus:i+':price'}),
           blurNum:()=>this.setState({itemFocus:''}),
           amount: amt? this.n(amt,2):'',
+          tuaAmount: hasQty? this.n(this.dvAmt(it,this.dvTarget(it)),2) : '',
           weight: (hasQty&&tot)? this.n(amt*100/tot,3):'',
           tua:show(it.tua,3,'tua'), setTua:set('tua'),
           focTua:()=>this.setState({itemFocus:i+':tua'}),
@@ -11170,7 +11183,10 @@ class Component extends DCLogic {
       });
       out.addAssistant=()=>{ const nd=JSON.parse(JSON.stringify(d)); nd.assistants=(nd.assistants||[]).concat([{name:'',role:'ผู้ช่วยควบคุมงาน'}]); this.setState({draft:nd}); };
       out.itemTotals={ amount:this.n(tot,2), weight:tot? '100.000':'-',
-        count:(d.items||[]).filter(x=>this.num(x.qty)>0).length };
+        count:(d.items||[]).filter(x=>this.num(x.qty)>0).length,
+        /* มีรายการที่กรอกปริมาณถัวจ่าย → แสดงคอลัมน์ เป็นเงิน (ตามถัวจ่าย) */
+        hasTua:(d.items||[]).some(x=>this.num(x.qty)>0 && this.num(x.tua)>0),
+        tuaAmount:this.n((d.items||[]).reduce((s,x)=>s+(this.num(x.qty)>0? this.dvAmt(x,this.dvTarget(x)) : 0),0),2) };
       const planRef=Object.assign({}, d, {endDate: d.endDateOrig || d.endDate || ''});
       const dp=this.fillPlanEnd(d);
       const dkeys=this.weeksOf(planRef), dcwc=this.contractWeekCount(planRef);
